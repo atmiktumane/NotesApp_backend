@@ -1,14 +1,10 @@
-
 from fastapi import FastAPI
+from app.routes import employee_routes, department_routes
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = FastAPI()
 
-
-@app.get("/")
-def read_root():
-    return {"Hello": "World Aasd ds"}
-
-
-@app.get("/items/{item_id}")
-def read_item(item_id: int, q: str | None = None):
-    return {"item_id": item_id, "q": q}
+app.include_router(department_routes.router, prefix="/departments", tags=["Departments"])
+app.include_router(employee_routes.router, prefix="/employees", tags=["Employees"])
